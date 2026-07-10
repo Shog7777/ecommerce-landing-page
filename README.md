@@ -1,2 +1,12 @@
-# ecommerce-landing-page
-Responsive e-commerce landing page built with semantic HTML5 and CSS3 — sticky header, hero section, product showcase cards, testimonials, and a newsletter form. Keyboard-navigable with ARIA attributes.
+# Todo List App
+
+A dynamic task manager built with vanilla JavaScript.
+
+## Features
+- Add new todo items
+- Edit existing todos
+- Delete todos
+- Live todo counter
+
+## Tech
+HTML5 · CSS3 · JavaScript (DOM manipulation, event handling)

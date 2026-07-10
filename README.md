@@ -1,12 +1,14 @@
-# Todo List App
+# E-commerce Landing Page
 
-A dynamic task manager built with vanilla JavaScript.
+A responsive e-commerce landing page built with HTML5 and CSS3.
 
 ## Features
-- Add new todo items
-- Edit existing todos
-- Delete todos
-- Live todo counter
+- Sticky header with navigation
+- Hero section with CTA button
+- Product showcase cards
+- Customer testimonials
+- Newsletter subscription form
+- Fully keyboard-navigable (ARIA attributes)
 
 ## Tech
-HTML5 · CSS3 · JavaScript (DOM manipulation, event handling)
+HTML5 · CSS3 (Grid, Flexbox, Media Queries)

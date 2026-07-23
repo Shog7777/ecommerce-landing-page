@@ -37,6 +37,7 @@ The store sells different types of matcha, syrups, specialty coffee, taro drinks
 │   ├── main.js           Renders products on the homepage
 │   └── category.js       Renders and sorts products on category pages
 └── images/               Product and logo images
+    └── products/         Product images folder
 ```
 
 ## Note

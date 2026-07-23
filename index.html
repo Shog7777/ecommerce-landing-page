@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<!-- tells the browser this is an html5 page -->
+<html lang="ar" dir="rtl">
+<!-- lang="ar" for arabic, dir="rtl" so the page reads right to left -->
+<head>
+    <!-- supports arabic and english characters -->
+    <meta charset="UTF-8">
+    <!-- makes the site responsive on mobile, tablet, and desktop -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- title shown in the browser tab -->
+    <title>Dattebayo Matcha</title>
+    <!-- link the main stylesheet -->
+    <link rel="stylesheet" href="CSS/style.css">
+    <!-- font awesome icons library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- header section -->
+    <header>
+        <!-- main navigation bar with aria support for level 2 -->
+        <nav class="navbar" aria-label="Main Navigation">
+            <!-- search icon button -->
+            <div class="search" role="search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </div>
+
+            <!-- center nav links and logo -->
+            <div class="center-nav">
+                <ul>
+                    <li><a href="category.html?category=ماتشا">ماتشا</a></li>
+                    <li><a href="category.html?category=سيروب ماتشا">السيروب</a></li>
+                    <li><a href="category.html?category=قهوة مختصة">القهوة المختصة</a></li>
+                    <li><a href="category.html?category=مشروبات مسحوق">التارو</a></li>
+                </ul>
+                <div class="logo">
+                    <img src="images/icon-transparent.png" alt="Dattebayo Matcha Logo">
+                </div>
+                <ul>
+                    <li><a href="category.html?category=البوكسات">البوكسات</a></li>
+                    <li><a href="category.html?category=أكواب">الأكواب</a></li>
+                    <li><a href="category.html?category=أدوات التحضير">أدوات الماتشا</a></li>
+                </ul>
+            </div>
+
+            <!-- right side icons -->
+            <div class="icons">
+                <!-- user account button with aria label -->
+                <button id="login-icon" onclick="toggleLoginModal()" aria-label="Open Login Modal" style="background:none; border:none; cursor:pointer; padding:0;">
+                    <i class="fa-regular fa-user" aria-hidden="true"></i>
+                </button>
+                
+                <!-- dark mode toggle button -->
+                <button id="theme-toggle" aria-label="Toggle Dark Mode" style="background:none; border:none; cursor:pointer; padding:0;">
+                    <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                </button>
+                
+                <!-- shopping cart trigger -->
+                <div class="cart" onclick="toggleCart()" tabindex="0" role="button" aria-label="Shopping Cart">
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- main content container -->
+    <main>
+        <!-- hero section -->
+        <section class="hero">
+            <!-- background image -->
+            <img src="images/background.jpg" alt="Dattebayo Matcha background view">
+            <!-- dark overlay for text readability -->
+            <div class="overlay"></div>
+            <!-- hero banner text and buttons -->
+            <div class="hero-content">
+                <h1>DATTEBAYO MATCHA</h1>
+                <p>
+                    اكتشف أفضل أنواع الماتشا اليابانية وأدوات التحضير
+                    بجودة عالية وتصميم مستوحى من الثقافة اليابانية.
+                </p>
+                <div class="hero-buttons">
+                    <a href="category.html?category=ماتشا" class="btn-primary">تسوق الآن</a>
+                    <a href="#categories" class="btn-secondary">تصفح الأقسام</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- categories and products showcase section -->
+        <section id="categories">
+            <!-- matcha section -->
+            <section id="matcha" class="category-section">
+                <div class="section-header">
+                    <h2>الماتشا</h2>
+                    <a href="category.html?category=ماتشا" class="see-all">
+                        عرض الكل
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="products-grid" id="matcha-products"></div>
+            </section>
+
+            <!-- syrup section -->
+            <section id="syrup" class="category-section">
+                <div class="section-header">
+                    <h2>سيروب ماتشا</h2>
+                    <a href="category.html?category=سيروب ماتشا" class="see-all">
+                        عرض الكل
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="products-grid" id="syrup-products"></div>
+            </section>
+
+            <!-- specialty coffee section -->
+            <section id="coffee" class="category-section">
+                <div class="section-header">
+                    <h2>القهوة المختصة</h2>
+                    <a href="category.html?category=قهوة مختصة" class="see-all">
+                        عرض الكل
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="products-grid" id="coffee-products"></div>
+            </section>
+
+            <!-- taro section -->
+            <section id="taro" class="category-section">
+                <div class="section-header">
+                    <h2>التارو</h2>
+                    <a href="category.html?category=مشروبات مسحوق" class="see-all">
+                        عرض الكل
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="products-grid" id="taro-products"></div>
+            </section>
+
+            <!-- boxes section -->
+            <section id="boxes" class="category-section">
+                <div class="section-header">
+                    <h2>البوكسات</h2>
+                    <a href="category.html?category=البوكسات" class="see-all">
+                        عرض الكل
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="products-grid" id="boxes-products"></div>
+            </section>
+
+            <!-- cups section -->
+            <section id="cups" class="category-section">
+                <div class="section-header">
+                    <h2>الأكواب</h2>
+                    <a href="category.html?category=أكواب" class="see-all">
+                        عرض الكل
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="products-grid" id="cups-products"></div>
+            </section>
+
+            <!-- brewing tools section -->
+            <section id="tools" class="category-section">
+                <div class="section-header">
+                    <h2>أدوات الماتشا</h2>
+                    <a href="category.html?category=أدوات التحضير" class="see-all">
+                        عرض الكل
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="products-grid" id="tools-products"></div>
+            </section>
+        </section>
+
+<!-- customer testimonials section professional layout -->
+<section class="category-section" id="testimonials">
+    <div class="section-header">
+        <h2>آراء العملاء</h2>
+    </div>
+    
+    <!-- professional grid layout matching the rest of the store products -->
+    <div class="products-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px;">
+        
+        <div class="product-card" style="padding: 24px; text-align: right; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <div style="color: #ffb300; font-size: 15px; margin-bottom: 12px;" aria-label="5 star rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p style="font-size: 14px; margin-bottom: 20px; line-height: 1.7; color: var(--text-color);">"أفضل متجر ماتشا طلبت منه، الجودة رهيبة والتغليف مرتب جداً وأوصي به بشدة لكل عشاق الماتشا!"</p>
+            </div>
+            <strong style="font-size: 14px; color: #f5a13c; border-top: 1px solid var(--border-color); padding-top: 12px; display: block;">سارة أحمد</strong>
+        </div>
+
+        <div class="product-card" style="padding: 24px; text-align: right; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <div style="color: #ffb300; font-size: 15px; margin-bottom: 12px;" aria-label="5 star rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p style="font-size: 14px; margin-bottom: 20px; line-height: 1.7; color: var(--text-color);">"سيروب الفانيليا يجنن مع لاتيه الماتشا، التوصيل كان سريع وتعامل المتجر راقي جداً."</p>
+            </div>
+            <strong style="font-size: 14px; color: #f5a13c; border-top: 1px solid var(--border-color); padding-top: 12px; display: block;">محمد خالد</strong>
+        </div>
+
+        <div class="product-card" style="padding: 24px; text-align: right; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <div style="color: #ffb300; font-size: 15px; margin-bottom: 12px;" aria-label="5 star rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p style="font-size: 14px; margin-bottom: 20px; line-height: 1.7; color: var(--text-color);">"أدوات التحضير تقليدية وأصلية جداً، وفرت لي تجربة كافيهات احترافية وأنيقة بالبيت."</p>
+            </div>
+            <strong style="font-size: 14px; color: #f5a13c; border-top: 1px solid var(--border-color); padding-top: 12px; display: block;">لولو العتيبي</strong>
+        </div>
+
+        <div class="product-card" style="padding: 24px; text-align: right; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <div style="color: #ffb300; font-size: 15px; margin-bottom: 12px;" aria-label="5 star rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p style="font-size: 14px; margin-bottom: 20px; line-height: 1.7; color: var(--text-color);">"المنتجات أصلية وتوصيلهم سريع، شكراً داتيبايو ماتشا على المصداقية والمنتجات الفاخرة."</p>
+            </div>
+            <strong style="font-size: 14px; color: #f5a13c; border-top: 1px solid var(--border-color); padding-top: 12px; display: block;">نورة الشهري</strong>
+        </div>
+
+    </div>
+</section>
+
+        <!-- newsletter subscription section added for complete marketing features -->
+        <section class="category-section" id="newsletter" style="text-align: center; background: rgba(197, 239, 255, 0.15); border-radius: 12px; margin: 40px auto; max-width: 900px; padding: 40px 20px;">
+            <h2 style="margin-bottom: 15px; font-size: 24px;">انضم إلى نشرتنا البريدية</h2>
+            <p style="margin-bottom: 20px; font-size: 14px; opacity: 0.8;">احصل على عروض حصرية وتنبيهات المنتجات الجديدة مباشرة في بريدك.</p>
+            <form onsubmit="event.preventDefault(); alert('شكراً لاشتراكك معنا!');" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <label for="newsletter-email" style="display: none;">البريد الإلكتروني</label>
+                <input type="email" id="newsletter-email" placeholder="أدخل بريدك الإلكتروني" required aria-label="Email Address for Newsletter" style="padding: 12px 16px; border-radius: 6px; border: 1px solid #ccc; width: 280px; max-width: 100%; outline: none; text-align: right;">
+                <button type="submit" class="btn-primary" style="border: none; cursor: pointer; padding: 12px 24px; border-radius: 6px;">اشتراك</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- footer section -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <!-- logo and description -->
+            <div class="footer-logo-section">
+                <img src="images/icon-transparent.png" alt="Logo" class="footer-logo">
+                <p class="footer-description">
+                    في داتيبايو ماتشا نأخذك في رحلة ذوقية فريدة تجمع بين أصالة شاي الماتشا الياباني بجودته العالية وفوائده الصحية، وبين نخبة من الماتشا المختصة لعشاق النكهة الأصيلة والتجربة المتكاملة.
+                </p>
+            </div>
+
+            <!-- contact numbers -->
+            <div class="footer-contact">
+                <div class="contact-item">
+                    <span>+9665XXXXXXXX</span>
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                </div>
+                <div class="contact-item">
+                    <span>+9665XXXXXXXX</span>
+                    <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+                </div>
+            </div>
+
+            <!-- links and social icons row -->
+            <div class="footer-links-row">
+                <div class="currency-selector">
+                    <label for="currency-select" style="display: none;">اختر العملة</label>
+                    <select id="currency-select" aria-label="Currency Selector">
+                        <option>ريال سعودي</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- copyright and payment methods -->
+            <div class="footer-bottom">
+                <div class="payment-methods">
+                    <img src="images/blue_logo.jpg" alt="Mada payment method">
+                    <img src="images/checked.png" alt="Visa payment method">
+                </div>
+                <div class="footer-rights">
+                    <p>الحقوق محفوظة | Dattebayo Matcha 2026</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- cart sidebar drawer -->
+    <div id="cart-sidebar" class="cart-sidebar" aria-label="Shopping Cart Sidebar">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <button onclick="toggleCart()" aria-label="Close Cart" style="background:none; border:none; cursor:pointer;">
+                <i class="fa-solid fa-xmark close-cart" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div id="cart-items-container" class="cart-items">
+            <!-- dynamic items added via javascript -->
+        </div>
+        <div class="cart-footer">
+            <h4>الإجمالي: <span id="cart-total">0</span> ر.س</h4>
+            <button class="btn-primary checkout-btn">إتمام الطلب</button>
+        </div>
+    </div>
+    
+    <!-- overlay background for modals and sidebars -->
+    <div id="page-overlay" class="page-overlay" onclick="closeAll()"></div>
+
+    <!-- login modal popup -->
+    <div id="login-modal" class="login-modal-overlay" role="dialog" aria-modal="true" aria-label="Login Modal">
+        <div class="login-modal-content">
+            <button onclick="toggleLoginModal()" aria-label="Close Login Modal" style="background:none; border:none; cursor:pointer;">
+                <i class="fa-solid fa-xmark close-login" aria-hidden="true"></i>
+            </button>
+            <div class="login-user-icon">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+            </div>
+            <h3>تسجيل الدخول</h3>
+            
+            <label class="login-label" for="phone-number-input">رقم الجوال</label>
+            <div class="phone-input-group">
+                <span class="country-code">+966</span>
+                <input type="tel" id="phone-number-input" placeholder="51 234 5678" aria-label="Phone Number">
+            </div>
+
+            <button class="btn-login-submit">دخول</button>
+            <button class="btn-login-email">تسجيل الدخول بالبريد الإلكتروني</button>
+            
+            <div class="login-divider">
+                <span>أو سجل دخولك من خلال</span>
+            </div>
+
+            <div class="social-login-icons">
+                <i class="fa-brands fa-apple" tabindex="0" role="button" aria-label="Apple Login"></i>
+                <i class="fa-brands fa-facebook-f" tabindex="0" role="button" aria-label="Facebook Login"></i>
+                <i class="fa-brands fa-google" tabindex="0" role="button" aria-label="Google Login"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- javascript files in correct order -->
+    <script src="JS/app.js"></script>
+    <script src="JS/main.js"></script>
+</body>
+</html>

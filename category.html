@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأقسام - Dattebayo Matcha</title>
+    <!-- same shared stylesheet as the rest of the site -->
+    <link rel="stylesheet" href="CSS/style.css">
+    <!-- icons library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- header, same as the homepage -->
+    <header>
+        <nav class="navbar">
+            <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div class="center-nav">
+                <ul>
+                    <li><a href="category.html?category=ماتشا">ماتشا</a></li>
+                    <li><a href="category.html?category=سيروب ماتشا">السيروب</a></li>
+                    <li><a href="category.html?category=قهوة مختصة">القهوة المختصة</a></li>
+                    <li><a href="category.html?category=مشروبات مسحوق">التارو</a></li>
+                </ul>
+                 <div class="logo">
+                    <a href="index.html">
+                      <img src="images/icon-transparent.png" alt="Dattebayo Matcha Logo">
+                    </a>
+                 </div>
+                <ul>
+                    <li><a href="category.html?category=البوكسات">البوكسات</a></li>
+                    <li><a href="category.html?category=أكواب">الأكواب</a></li>
+                    <li><a href="category.html?category=أدوات التحضير">أدوات الماتشا</a></li>
+                </ul>
+            </div>
+         <div class="icons">
+    <!-- user account icon -->
+    <i class="fa-regular fa-user" id="login-icon" onclick="toggleLoginModal()"></i>
+    
+    <!-- dark mode icon -->
+    <i class="fa-regular fa-moon" id="theme-toggle"></i>
+    
+    <!-- cart -->
+    <div class="cart" onclick="toggleCart()">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span id="cart-count">0</span>
+    </div>
+
+</div>
+        </nav>
+    </header>
+
+    <!-- main content for the open category -->
+    <main class="category-page-container">
+        
+        <div class="category-header-wrapper">
+            <!-- breadcrumb -->
+            <div class="breadcrumbs">
+                <a href="index.html">الرئيسية</a> &gt; <span id="breadcrumb-current">القسم</span>
+            </div>
+            
+            <div class="title-filter-row">
+                <!-- JS updates this title -->
+                <h1 id="category-title" class="main-category-title">اسم القسم</h1>
+                
+                <!-- sort dropdown -->
+                <div class="sort-wrapper">
+                    <select id="sort-products">
+                        <option value="default">ترتيب افتراضي</option>
+                        <option value="price-low">السعر: من الأقل للأعلى</option>
+                        <option value="price-high">السعر: من الأعلى للأقل</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- JS fills the product cards here -->
+        <section class="products-container">
+            <div class="products-grid" id="products"></div>
+        </section>
+
+    </main>
+<!-- footer -->
+<footer class="main-footer">
+    <div class="footer-container">
+        
+        <!-- logo and description -->
+        <div class="footer-logo-section">
+            <img src="images/icon-transparent.png" alt="Logo" class="footer-logo">
+            <p class="footer-description">
+                في داتيبايو ماتشا نأخذك في رحلة ذوقية فريدة تجمع بين أصالة شاي الماتشا الياباني بجودته العالية وفوائده الصحية، وبين نخبة من الماتشا المختصة لعشاق النكهة الأصيلة والتجربة المتكاملة.
+            </p>
+        </div>
+
+        <!-- contact numbers -->
+        <div class="footer-contact">
+            <div class="contact-item">
+                <span>+966566835965</span>
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div class="contact-item">
+                <span>+966566835965</span>
+                <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+        </div>
+
+        <!-- links and social icons -->
+        <div class="footer-links-row">
+            <!-- currency selector -->
+            <div class="currency-selector">
+                <i class="fa-solid fa-money-bill-wave"></i>
+                <select>
+                    <option>ريال سعودي</option>
+                </select>
+            </div>
+
+            <!-- store links -->
+            <ul class="footer-links">
+                <li><a href="#">من نحن</a></li>
+                <li><a href="#">الشروط والأحكام</a></li>
+                <li><a href="#">الأسئلة الشائعة</a></li>
+                <li><a href="#">شروط الاستخدام والخصوصية</a></li>
+                <li><a href="#">سياسة الاسترجاع والاستبدال</a></li>
+                <li><a href="#">سياسة الشحن</a></li>
+            </ul>
+
+            <!-- social icons -->
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-snapchat"></i></a>
+                <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        <!-- copyright and payment methods -->
+        <div class="footer-bottom">
+            <!-- payment method images, replace with the ones you have in images -->
+            <div class="payment-methods">
+                <img src="images/blue_logo.jpg" alt="Mada">
+                <img src="images/checked.png" alt="Visa">
+            </div>
+
+            <div class="footer-rights">
+                <p>الحقوق محفوظة | Dattebayo Matcha 2026</p>
+            </div>
+
+            <!-- business registration -->
+            <div class="footer-auth">
+                <p>الرقم الضريبي: 312417615900003</p>
+                <p>السجل التجاري: 7041095840</p>
+            </div>
+        </div>
+
+    </div>
+</footer>
+<!-- cart sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <i class="fa-solid fa-xmark close-cart" onclick="toggleCart()"></i>
+        </div>
+        <div id="cart-items-container" class="cart-items">
+            <!-- products get added here by JS -->
+        </div>
+        <div class="cart-footer">
+            <h4>الإجمالي: <span id="cart-total">0</span> ر.س</h4>
+            <button class="btn-primary checkout-btn">إتمام الطلب</button>
+        </div>
+    </div>
+    
+    <!-- overlay behind cart and mobile menu -->
+    <div id="page-overlay" class="page-overlay" onclick="closeAll()"></div>
+    <!-- login popup -->
+<div id="login-modal" class="login-modal-overlay">
+    <div class="login-modal-content">
+        <!-- close button -->
+        <i class="fa-solid fa-xmark close-login" onclick="toggleLoginModal()"></i>
+        
+        <!-- user icon -->
+        <div class="login-user-icon">
+            <i class="fa-regular fa-user"></i>
+        </div>
+        
+        <h3>تسجيل الدخول</h3>
+        
+        <label class="login-label">رقم الجوال</label>
+        <div class="phone-input-group">
+            <span class="country-code">+966</span>
+            <input type="tel" placeholder="51 234 5678">
+        </div>
+
+        <button class="btn-login-submit">دخول</button>
+        
+        <button class="btn-login-email">تسجيل الدخول بالبريد الإلكتروني</button>
+        
+        <div class="login-divider">
+            <span>أو سجل دخولك من خلال</span>
+        </div>
+
+        <div class="social-login-icons">
+            <i class="fa-brands fa-apple"></i>
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-google"></i>
+        </div>
+    </div>
+</div>
+    <!-- scripts, order matters -->
+    <script src="JS/app.js"></script>
+    <script src="JS/category.js"></script>
+
+</body>
+</html>
